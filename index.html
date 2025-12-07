@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Кинотеатр — Minecraft Сервер</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet"/>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Шапка -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">🎬 Кинотеатр</h1>
+            <nav class="nav">
+                <a href="#home">Главная</a>
+                <a href="#about">О сервере</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#connect">Подключение</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Главный экран -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h2>Добро пожаловать на сервер <span>Кинотеатр</span></h2>
+            <p>Уникальный Minecraft-сервер с кинематографической атмосферой, квестами и многопользовательскими залами.</p>
+            <button class="btn-primary" onclick="scrollToSection('connect')">Подключиться</button>
+        </div>
+    </section>
+
+    <!-- О сервере -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2>О сервере</h2>
+            <div class="about-content">
+                <p>
+                    Сервер <strong>Кинотеатр</strong> — это уникальное пространство, где каждый может почувствовать себя частью киномира.
+                    Участвуйте в квестах, снимайте фильмы, устраивайте премьеры и смотрите "фильмы" в нашем виртуальном зале!
+                </p>
+                <ul class="features">
+                    <li>🎥 Тематические локации</li>
+                    <li>🎭 Режиссура и актёрские мини-игры</li>
+                    <li>🌐 Мультиплатформа: Java и Bedrock (через Geyser)</li>
+                    <li>🛡️ Античит и модерация 24/7</li>
+                    <li>💬 Дружелюбное сообщество</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <h2>Галерея</h2>
+            <div class="gallery-grid">
+                <img src="img/s1.jpg" alt="Сцена" loading="lazy" onclick="openModal(this)">
+                <img src="img/s2.jpg" alt="Зал" loading="lazy" onclick="openModal(this)">
+                <img src="img/s3.jpg" alt="Фойе" loading="lazy" onclick="openModal(this)">
+                <img src="img/s4.jpg" alt="Ночь" loading="lazy" onclick="openModal(this)">
+            </div>
+        </div>
+    </section>
+
+    <!-- Подключение -->
+    <section id="connect" class="connect">
+        <div class="container">
+            <h2>Подключение</h2>
+            <div class="ip-box">
+                <code id="ip">d1.joinserver.xyz:25906</code>
+                <button class="btn-copy" onclick="copyIP()">Копировать</button>
+            </div>
+            <div class="status" id="server-status">Проверка статуса...</div>
+            <p>Поддерживаемые версии: 1.19 – 1.20.4</p>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Связаться с нами</h2>
+            <form id="contact-form" action="send.php" method="POST">
+                <input type="text" name="name" placeholder="Ваше имя" required />
+                <input type="email" name="email" placeholder="Email" required />
+                <textarea name="message" placeholder="Сообщение" rows="5" required></textarea>
+                <button type="submit" class="btn-primary">Отправить</button>
+            </form>
+            <div id="form-response"></div>
+        </div>
+    </section>
+
+    <!-- Модальное окно для изображений -->
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="img01">
+    </div>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Кинотеатр — Minecraft сервер. Все права защищены.</p>
+        </div>
+    </footer>
+</body>
+</html>
